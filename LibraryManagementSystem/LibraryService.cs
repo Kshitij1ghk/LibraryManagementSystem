@@ -49,7 +49,7 @@ namespace LibraryManagementSystem
             return null;
         }
 
-        public void BorrowBook(int id,string borrwoerName,DateTime borrowedDate,DateTime dueDate)
+        public void BorrowBook(int id,string borrowerName,DateTime borrowedDate,DateTime dueDate)
         {
             Book book = GetBook(id);
             if (book == null)
@@ -100,7 +100,7 @@ namespace LibraryManagementSystem
             List<Book> availablebooks = new List<Book>();
             foreach (Book book in books)
             {
-                if (book.IsBorrowed)
+                if (!book.IsBorrowed)
                 {
                     availablebooks.Add(book);
                 }

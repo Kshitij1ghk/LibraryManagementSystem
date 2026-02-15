@@ -226,6 +226,61 @@ namespace LibraryManagementSystem
 
             libraryService.Load();
             bool running = true;
+            while (running)
+            {
+                Console.Clear();
+                Console.WriteLine("===== Library Management System =====");
+                Console.WriteLine("1. Add Book");
+                Console.WriteLine("2. View All Books");
+                Console.WriteLine("3. View Available Books");
+                Console.WriteLine("4. View Borrowed Books");
+                Console.WriteLine("5. Borrow Book");
+                Console.WriteLine("6. Return Book");
+                Console.WriteLine("7. Remove Book");
+                Console.WriteLine("8. Clear All Data");
+                Console.WriteLine("9. Save and Exit");
+                Console.WriteLine("======================================");
+                Console.Write("Choose an option: ");
+
+                int choice=Convert.ToInt32(Console.ReadLine());
+
+                switch (choice)
+                {
+                    case 1:
+                        AddBook(libraryService);
+                        break;
+                    case 2:
+                        ViewAllBooks(libraryService);
+                        break;
+                    case 3:
+                        ViewAvailableBooks(libraryService);
+                        break;
+                    case 4:
+                        ViewBorrowedBooks(libraryService);
+                        break;
+                    case 5:
+                        BorrowBook(libraryService);
+                        break;
+                    case 6:
+                        ReturnBook(libraryService);
+                        break;
+                    case 7:
+                        RemoveBook(libraryService);
+                        break;
+                    case 8:
+                        ClearAllData(libraryService);
+                        break;
+                    case 9:
+                        SaveAndExit(libraryService);
+                        running = false;
+                        break;
+                    default:
+                        Console.WriteLine("invalid option");
+                        Console.WriteLine("press any key to continue...");
+                        Console.ReadKey();
+                        break;
+                }
+            }
         }
     }
 }
