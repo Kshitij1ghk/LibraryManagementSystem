@@ -109,8 +109,115 @@ namespace LibraryManagementSystem
             try
             {
                 Console.WriteLine("Enter Book ID:");
-                INT
+                int id = Convert.ToInt32(Console.ReadLine());
+
+                Console.WriteLine("Entter the borrower name:");
+                string borrowerName = Console.ReadLine();
+
+                Console.WriteLine("Enter Borrowed Date(yyyy-mm-dd) or press enter key for todays date");
+                string borrowedDateInput = Console.ReadLine();
+                DateTime borroweDate;
+                if (string.IsNullOrWhiteSpace(borrowedDateInput))
+                {
+                    borroweDate = DateTime.Now;
+                }
+                else
+                {
+                    borroweDate = DateTime.Parse(borrowedDateInput);
+                }
+
+                Console.Write("enter number of ays to borrow(default 14)");
+                string daysInput = Console.ReadLine();
+                int days;
+                if (string.IsNullOrWhiteSpace(daysInput))
+                {
+                    days = 14;
+                }
+                else
+                {
+                    days = Convert.ToInt32(daysInput);
+                }
+                DateTime dueDate = borroweDate.AddDays(days);
+
+                service.BorrowBook(id, borrowerName, borroweDate, dueDate);
+                Console.WriteLine("BOOK BORROWED SUCCESFULLY");
+                Console.WriteLine("Due date:" + dueDate.ToString(("yyyy-MM-dd")));
             }
+            catch(Exception ex)
+            {
+                Console.WriteLine($"error={ex.Message}");
+            }
+            Console.WriteLine("press any key to continue");
+            Console.ReadKey();
+        }
+        static void ReturnBook(LibraryService service)
+        {
+            try
+            {
+                Console.Write("enter the book id you want to return:");
+                int id = Convert.ToInt32(Console.ReadLine());
+                service.ReturnBooks(id);
+                Console.WriteLine("Book returned succesfully");
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine($"error={ex.Message}");
+            }
+            Console.WriteLine("press any key to continue");
+            Console.ReadKey();
+        }
+
+        static void RemoveBook(LibraryService service)
+        {
+            try
+            {
+                Console.WriteLine("enter the book id :");
+                int id = Convert.ToInt32(Console.ReadLine());
+                service.RemoveBook(id);
+                Console.WriteLine("BOOK REMOVED SUCCESFULLY");
+
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine($"error={ex.Message}");
+            }
+            Console.WriteLine("press any key to continue");
+            Console.ReadKey();
+        }
+
+        static void ClearAllData(LibraryService service)
+        {
+            Console.Clear();
+            Console.WriteLine("===== Clear All Data =====");
+            Console.WriteLine("WARNING: This will delete all books permanently!");
+            Console.Write("Are you sure? (yes/no): ");
+
+            string confirmation = Console.ReadLine();
+
+            if (confirmation.ToLower() == "yes")
+            {
+                service.ClearAllData();
+                Console.WriteLine("All data cleared successfully!");
+            }
+            else
+            {
+                Console.WriteLine("Operation cancelled.");
+            }
+
+            Console.WriteLine("Press any key to continue...");
+            Console.ReadKey();
+
+        }
+
+        static void SaveAndExit(LibraryService service)
+        {
+            Console.Clear();
+            Console.WriteLine("saving books...");
+            List<Book> books=service.GetAllBooks();
+            service.Save(books);
+            Console.WriteLine("books saved succesfully");
+            Console.WriteLine("press any key to exit");
+            Console.ReadKey();
         }
 
         static void Main(string[] args)
